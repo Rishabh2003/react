@@ -1,18 +1,45 @@
 import Chai from  "./chai"
-import Employee from "./employee";
+import Employee, { EmployeeGreeting } from "./employee";
 import Welcome from "./welcome";
+import Counter from "./counter";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+
 
 function App() {
   
       return(
         <>
         <Header/>
-        <Chai/>
-        <Welcome/>  
-        <Employee name="Rishabh" age={25} />
-        <Employee name="mary" age={30} />  
         
-        </>
+        <BrowserRouter>
+          <nav>
+            <Link to="/Welcome">Welcome</Link>
+            {" | "}
+            <Link to="/">Counter</Link>
+            {" | "}
+            <Link to="/chai">About</Link>
+            {" | "}
+            <Link to="/employee">Employee</Link>
+          </nav>
+          <Routes>
+            <Route path="/" element={<Counter />  }/>
+          </Routes>
+          <Routes>
+            <Route path="/Welcome" element={<Welcome />  }/>
+          </Routes>
+          <Routes>
+            <Route path="/employee" element={<Employee />  }/>
+          </Routes>
+          <Routes>
+            <Route path="/employee/:name" element={<EmployeeGreeting />} />
+          </Routes>
+          <Routes>
+            <Route
+              path="/chai" element={<Chai />}/>
+          </Routes>
+        </BrowserRouter>
+
+        </> 
     
   );
 }

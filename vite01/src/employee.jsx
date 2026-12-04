@@ -1,24 +1,46 @@
-function Employee (props){
+import React, { useEffect } from "react";
+import { Link, useParams } from "react-router-dom";
+
+function Employee (){
     
-    
-    
+    const [users, setUsers] = React.useState([]);
+
+    useEffect(() => {
+        const fetchUsers = async () => {
+            try {
+                const response = await fetch('https://jsonplaceholder.typicode.com/users');
+                const data = await response.json();
+                setUsers(data);
+            } catch (error) {
+                console.error(error);
+            }
+        };
+
+        fetchUsers();
+    }, []);
     
     return(
         
 
         <div>
-            <h1>{greet(props.name)}</h1>
-            <h2>Employee Information</h2>
-            <p>Name: {props.name}</p>
-            <p>Age: {props.age}</p> 
-            <p>Position: Software Engineer</p>
+            {users.map(user => (
+                <p key={user.id}>
+                    <Link to={`/employee/${encodeURIComponent(user.name)}`}>
+                        {user.name}
+                    </Link>
+                </p>
+            ))}
         </div>
     );
+}
 
+export function EmployeeGreeting() {
+    const { name } = useParams();
+
+    return <h2>{greet(name)}</h2>;
 }
 
 function greet(name) {
   return `Nice to meet you, ${name}!`;
 }
-
 export default Employee 
